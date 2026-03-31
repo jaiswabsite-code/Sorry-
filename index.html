@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Nishika</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Kalam:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:#fff8f4;min-height:100vh;overflow-x:hidden;}
+
+.page{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;animation:pageIn 0.6s ease both;}
+.page.active{display:flex;}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:#fff;border-radius:24px;padding:52px 48px;max-width:620px;width:100%;box-shadow:0 4px 40px rgba(232,112,122,0.1);position:relative;}
+.page-num{font-size:12px;letter-spacing:3px;color:#e8707a;font-family:'Kalam',cursive;margin-bottom:20px;text-align:center;}
+.big-heart{font-size:52px;display:block;text-align:center;margin-bottom:20px;animation:hb 1.8s ease-in-out infinite;}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:#2b1a1a;text-align:center;line-height:1.2;margin-bottom:12px;}
+h1 em{color:#e8707a;font-style:italic;}
+.sub{font-family:'Kalam',cursive;color:#d4956a;text-align:center;font-size:1rem;margin-bottom:32px;}
+.divider{width:50px;height:2px;background:linear-gradient(90deg,transparent,#e8707a,transparent);margin:0 auto 28px;}
+p{font-size:1rem;line-height:1.9;color:#4a2e2e;margin-bottom:18px;}
+.highlight{background:#fce8e8;border-left:3px solid #e8707a;padding:14px 20px;border-radius:0 12px 12px 0;font-family:'Kalam',cursive;font-size:1.05rem;color:#2b1a1a;margin:20px 0;}
+.next-btn{display:block;margin:36px auto 0;background:linear-gradient(135deg,#e8707a,#c9555f);color:#fff;border:none;padding:14px 44px;border-radius:50px;font-size:1rem;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 24px rgba(232,112,122,0.3);transition:transform 0.2s;}
+.next-btn:hover{transform:translateY(-3px);}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+.mini-card{background:#fff8f4;border-radius:16px;padding:22px 18px;text-align:center;border:1.5px solid #fce8e8;transition:transform 0.2s,border-color 0.2s;}
+.mini-card:hover{transform:translateY(-4px);border-color:#e8707a;}
+.mini-card .icon{font-size:28px;display:block;margin-bottom:10px;}
+.mini-card h3{font-size:0.9rem;color:#e8707a;font-weight:500;margin-bottom:6px;}
+.mini-card p{font-size:0.82rem;color:#6b4040;margin:0;line-height:1.6;}
+.promise-list{list-style:none;margin:20px 0;}
+.promise-list li{padding:10px 0;font-family:'Kalam',cursive;font-size:1rem;color:#4a2e2e;border-bottom:1px solid #fce8e8;display:flex;align-items:center;gap:12px;}
+.promise-list li::before{content:'✦';color:#d4956a;}
+.dark-card{background:linear-gradient(135deg,#2b1a1a,#3d2020);}
+.dark-card h1{color:#fff8f4;}
+.dark-card h1 em{color:#f7c5c5;}
+.dark-card p{color:#f7c5c5;}
+.dark-card .promise-list li{color:#fce8e8;border-color:rgba(247,197,197,0.15);}
+.dark-card .next-btn{background:linear-gradient(135deg,#f7c5c5,#e8707a);color:#2b1a1a;}
+
+.game-box{background:#fff;border-radius:20px;padding:32px 28px;max-width:560px;width:100%;box-shadow:0 4px 40px rgba(232,112,122,0.1);}
+.game-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:#2b1a1a;margin-bottom:6px;text-align:center;}
+.game-sub{font-family:'Kalam',cursive;color:#d4956a;font-size:0.9rem;margin-bottom:20px;text-align:center;}
+.game-msg{font-family:'Kalam',cursive;font-size:1rem;color:#e8707a;text-align:center;min-height:26px;margin-bottom:12px;}
+.g-btn{background:#e8707a;color:#fff;border:none;padding:10px 32px;border-radius:50px;font-size:0.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;display:block;margin:0 auto;transition:transform 0.2s;}
+.g-btn:hover{transform:scale(1.04);}
+
+.flip-info{display:flex;justify-content:space-between;font-size:0.9rem;color:#6b4040;margin-bottom:12px;}
+.flip-info span{font-family:'Kalam',cursive;font-size:1.1rem;color:#e8707a;}
+.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.fc{height:72px;cursor:pointer;perspective:600px;}
+.fc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.4s;border-radius:12px;}
+.fc.flipped .fc-inner,.fc.matched .fc-inner{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-size:1.6rem;}
+.fc-front{background:linear-gradient(135deg,#e8707a,#c9555f);}
+.fc-back{background:#fff8f4;border:2px solid #fce8e8;transform:rotateY(180deg);}
+.fc.matched .fc-back{background:#fce8e8;border-color:#e8707a;}
+
+.maze-wrap{display:flex;flex-direction:column;align-items:center;}
+canvas#mc{border-radius:12px;border:2px solid #fce8e8;display:block;touch-action:none;max-width:100%;}
+.maze-btns{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;margin-top:12px;}
+.maze-btns button{width:52px;height:52px;border-radius:12px;border:1.5px solid #fce8e8;background:#fff8f4;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.maze-btns button:active{background:#fce8e8;}
+
+.final-wrap{position:relative;overflow:hidden;}
+.sorry-bg{font-family:'Playfair Display',serif;font-size:clamp(3rem,20vw,8rem);color:#e8707a;opacity:0.06;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;z-index:0;}
+.final-content{position:relative;z-index:1;text-align:center;width:100%;}
+
+.accept-btn{background:linear-gradient(135deg,#27ae60,#1e8449);color:#fff;border:none;padding:16px 44px;border-radius:50px;font-size:1rem;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(39,174,96,0.3);transition:transform 0.2s;}
+.accept-btn:hover{transform:translateY(-3px);}
+.show-reject-btn{background:#fff;color:#e8707a;border:2px solid #e8707a;padding:14px 32px;border-radius:50px;font-size:1rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+.accepted-msg{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:28px;}
+.accepted-msg .tick{font-size:52px;animation:pop 0.5s ease;}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.accepted-msg p{font-family:'Kalam',cursive;font-size:1.2rem;color:#27ae60;text-align:center;}
+
+/* REJECT BUTTON floats over full screen */
+#rejectFloating{position:fixed;z-index:9999;pointer-events:auto;background:#fff;color:#e8707a;border:2px solid #e8707a;padding:14px 28px;border-radius:50px;font-size:1rem;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;display:none;transition:font-size 0.3s,opacity 0.3s;}
+
+.confetti-piece{position:fixed;pointer-events:none;z-index:99999;animation:cburst 1.3s ease-out forwards;}
+@keyframes cburst{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--tr))}}
+
+.petal{position:fixed;border-radius:50% 0 50% 0;opacity:0;pointer-events:none;z-index:0;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-50px) rotate(0deg);opacity:0.6}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+@media(max-width:520px){
+  .card{padding:40px 22px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .game-box{padding:24px 16px;}
+  .flip-grid{gap:7px;}
+  .fc{height:62px;}
+}
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<!-- Floating reject button (full screen) -->
+<button id="rejectFloating" onmouseenter="runAway()" ontouchstart="runAway()">Nahi Qabool</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="page-num">Page 1 of 6</div>
+    <span class="big-heart">💌</span>
+    <h1>Hey <em>Nishika.</em><br>I messed up.</h1>
+    <p class="sub">And I want to fix it properly.</p>
+    <div class="divider"></div>
+    <p>You said something to me as a friend. You were trying to look out for me. And instead of hearing you out, I said something that hit you personally. That was wrong of me.</p>
+    <div class="highlight">You were just being honest. I turned it into something it was never supposed to be.</div>
+    <p>I know saying sorry a hundred times in a group chat feels hollow when the person does not actually mean it. This one is different. I mean it.</p>
+    <button class="next-btn" onclick="goTo(2)">Next</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="card">
+    <div class="page-num">Page 2 of 6</div>
+    <span class="big-heart">🌸</span>
+    <h1>Why I am <em>really</em> sorry</h1>
+    <p class="sub">Not a lazy sorry. A real one.</p>
+    <div class="cards-grid">
+      <div class="mini-card"><span class="icon">💬</span><h3>That was personal</h3><p>I targeted you instead of the situation. That is not okay no matter how heated things got.</p></div>
+      <div class="mini-card"><span class="icon">👥</span><h3>It was public</h3><p>Saying it in the group made it worse. You did not deserve that embarrassment.</p></div>
+      <div class="mini-card"><span class="icon">🫂</span><h3>You were right</h3><p>You called out something real. I was defensive and I took it out on you.</p></div>
+      <div class="mini-card"><span class="icon">✨</span><h3>Your feelings matter</h3><p>Being hurt by what I said is completely valid. I would feel the same way.</p></div>
+    </div>
+    <button class="next-btn" onclick="goTo(3)">Next</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="card dark-card">
+    <div class="page-num" style="color:#f7c5c5;">Page 3 of 6</div>
+    <span class="big-heart">🤝</span>
+    <h1>My <em>promise</em> to you</h1>
+    <p class="sub" style="color:#d4956a;">Not just words. For real.</p>
+    <ul class="promise-list">
+      <li>I will think before I speak when things get heated</li>
+      <li>I will never target you personally again</li>
+      <li>No more public callouts. Ever.</li>
+      <li>I will actually listen when you say something important</li>
+      <li>Your friendship means more than winning an argument</li>
+    </ul>
+    <button class="next-btn" onclick="goTo(4)">Next</button>
+  </div>
+</section>
+
+<!-- PAGE 4 CARD FLIP -->
+<section class="page" id="page4">
+  <div class="game-box">
+    <div class="page-num">Page 4 of 6</div>
+    <div class="game-title">Card Match 💕</div>
+    <p class="game-sub">Find all 8 matching pairs to unlock next page</p>
+    <div class="flip-info">
+      <div>Moves: <span id="flipMoves">0</span></div>
+      <div>Pairs: <span id="flipPairs">0</span> / 8</div>
+    </div>
+    <div class="flip-grid" id="flipGrid"></div>
+    <div class="game-msg" id="flipMsg">Press Start to play</div>
+    <button class="g-btn" id="flipStartBtn" onclick="startFlip()">Start Game</button>
+  </div>
+</section>
+
+<!-- PAGE 5 MAZE -->
+<section class="page" id="page5">
+  <div class="game-box">
+    <div class="page-num">Page 5 of 6</div>
+    <div class="game-title">Find Your Way 🌸</div>
+    <p class="game-sub">Guide the smiley to the heart to unlock the last page</p>
+    <div class="maze-wrap">
+      <canvas id="mc" width="300" height="300"></canvas>
+      <div class="maze-btns">
+        <div></div><button onclick="mp(0,-1)">▲</button><div></div>
+        <button onclick="mp(-1,0)">◀</button><button onclick="mp(0,1)">▼</button><button onclick="mp(1,0)">▶</button>
+      </div>
+    </div>
+    <div class="game-msg" id="mazeMsg">Press Start to play</div>
+    <button class="g-btn" id="mazeStartBtn" onclick="startMaze()">Start Maze</button>
+  </div>
+</section>
+
+<!-- PAGE 6 FINAL -->
+<section class="page" id="page6">
+  <div class="card final-wrap">
+    <div class="sorry-bg">Sorry</div>
+    <div class="final-content">
+      <div class="page-num">Page 6 of 6</div>
+      <span class="big-heart">💗</span>
+      <h1>So... <em>are we good?</em></h1>
+      <p class="sub">I made this whole thing just for you, Nishika.</p>
+      <div class="divider"></div>
+      <p>I could have sent one text. I did not. Because you deserve more than that. You are a good friend and I said something that was not fair to you at all.</p>
+      <div class="highlight">I am sorry. Actually sorry. Not just group chat sorry.</div>
+      <p style="font-family:'Kalam',cursive;font-size:1.05rem;color:#e8707a;">What do you say?</p>
+      <div id="finalBtns" style="margin-top:28px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+        <button class="accept-btn" id="acceptBtn" onclick="acceptSorry(event)">Sorry Qabool Hai</button>
+        <button class="show-reject-btn" onclick="activateReject()">Nahi Qabool</button>
+      </div>
+      <div class="accepted-msg" id="acceptedMsg">
+        <div class="tick">🥹</div>
+        <p>Thank you so so much, Nishika.<br>I will not let you down again. 💕</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Petals
+const pc=['#f7c5c5','#e8707a','#fce8e8','#d4956a','#ffb3b3'];
+const pd=document.getElementById('petals');
+for(let i=0;i<16;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.style.cssText=`left:${Math.random()*100}vw;background:${pc[i%5]};width:${8+Math.random()*10}px;height:${14+Math.random()*10}px;animation-duration:${6+Math.random()*7}s;animation-delay:${Math.random()*8}s;`;
+  pd.appendChild(p);
+}
+
+function goTo(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ===== CARD FLIP =====
+const EMOJIS=['💕','🌸','💗','✨','🌺','🎀','💖','🌼'];
+let flipped=[],flipMoves=0,flipPairs=0,flipLock=false,flipActive=false;
+
+function startFlip(){
+  flipMoves=0;flipPairs=0;flipped=[];flipLock=false;flipActive=true;
+  document.getElementById('flipMoves').textContent=0;
+  document.getElementById('flipPairs').textContent=0;
+  document.getElementById('flipMsg').textContent='Find all matching pairs!';
+  document.getElementById('flipStartBtn').style.display='none';
+  const deck=[...EMOJIS,...EMOJIS].sort(()=>Math.random()-0.5);
+  const grid=document.getElementById('flipGrid');
+  grid.innerHTML='';
+  deck.forEach(em=>{
+    const c=document.createElement('div');
+    c.className='fc';
+    c.innerHTML=`<div class="fc-inner"><div class="fc-front">💌</div><div class="fc-back">${em}</div></div>`;
+    c.dataset.val=em;
+    c.addEventListener('click',()=>onFlip(c));
+    grid.appendChild(c);
+  });
+}
+
+function onFlip(card){
+  if(!flipActive||flipLock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+  card.classList.add('flipped');flipped.push(card);
+  if(flipped.length===2){
+    flipMoves++;document.getElementById('flipMoves').textContent=flipMoves;flipLock=true;
+    if(flipped[0].dataset.val===flipped[1].dataset.val){
+      flipped[0].classList.add('matched');flipped[1].classList.add('matched');
+      flipPairs++;document.getElementById('flipPairs').textContent=flipPairs;
+      flipped=[];flipLock=false;
+      if(flipPairs===8){
+        document.getElementById('flipMsg').textContent='You won! Next page unlocked 🌸';
+        flipActive=false;setTimeout(()=>goTo(5),1400);
+      } else {
+        document.getElementById('flipMsg').textContent='Match! Keep going 💕';
+      }
+    } else {
+      document.getElementById('flipMsg').textContent='Not a match, try again!';
+      setTimeout(()=>{
+        flipped[0].classList.remove('flipped');flipped[1].classList.remove('flipped');
+        flipped=[];flipLock=false;
+        document.getElementById('flipMsg').textContent='Find all matching pairs!';
+      },900);
+    }
+  }
+}
+
+// ===== MAZE =====
+const CELL=30,COLS=10,ROWS=10;
+let maze=[],player={x:0,y:0},mazeActive=false;
+const cv=document.getElementById('mc');
+const ctx=cv.getContext('2d');
+
+function startMaze(){
+  mazeActive=true;
+  document.getElementById('mazeStartBtn').style.display='none';
+  document.getElementById('mazeMsg').textContent='Reach the heart!';
+  player={x:0,y:0};buildMaze();drawMaze();
+}
+
+function buildMaze(){
+  maze=[];
+  for(let y=0;y<ROWS;y++){maze[y]=[];for(let x=0;x<COLS;x++)maze[y][x]={r:true,b:true,v:false};}
+  const stack=[];let cx=0,cy=0;maze[cy][cx].v=true;stack.push({x:cx,y:cy});
+  while(stack.length){
+    const cur=stack[stack.length-1];const nb=[];
+    [{dx:1,dy:0},{dx:-1,dy:0},{dx:0,dy:1},{dx:0,dy:-1}].forEach(d=>{
+      const nx=cur.x+d.dx,ny=cur.y+d.dy;
+      if(nx>=0&&nx<COLS&&ny>=0&&ny<ROWS&&!maze[ny][nx].v)nb.push({x:nx,y:ny,dx:d.dx,dy:d.dy});
+    });
+    if(nb.length){
+      const n=nb[Math.floor(Math.random()*nb.length)];
+      if(n.dx===1)maze[cur.y][cur.x].r=false;
+      else if(n.dx===-1)maze[n.y][n.x].r=false;
+      else if(n.dy===1)maze[cur.y][cur.x].b=false;
+      else if(n.dy===-1)maze[n.y][n.x].b=false;
+      maze[n.y][n.x].v=true;stack.push(n);
+    } else stack.pop();
+  }
+}
+
+function drawMaze(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#fff8f4';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='#e8707a';ctx.lineWidth=2;
+  for(let y=0;y<ROWS;y++){for(let x=0;x<COLS;x++){
+    const px=x*CELL,py=y*CELL;
+    if(x===0){ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,py+CELL);ctx.stroke();}
+    if(y===0){ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+CELL,py);ctx.stroke();}
+    if(maze[y][x].r){ctx.beginPath();ctx.moveTo(px+CELL,py);ctx.lineTo(px+CELL,py+CELL);ctx.stroke();}
+    if(maze[y][x].b){ctx.beginPath();ctx.moveTo(px,py+CELL);ctx.lineTo(px+CELL,py+CELL);ctx.stroke();}
+  }}
+  ctx.font=`${CELL-4}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('💗',(COLS-1)*CELL+CELL/2,(ROWS-1)*CELL+CELL/2);
+  ctx.fillText('😊',player.x*CELL+CELL/2,player.y*CELL+CELL/2);
+}
+
+function canMove(x,y,dx,dy){
+  if(dx===1)return !maze[y][x].r;
+  if(dx===-1&&x>0)return !maze[y][x-1].r;
+  if(dy===1)return !maze[y][x].b;
+  if(dy===-1&&y>0)return !maze[y-1][x].b;
+  return false;
+}
+
+function mp(dx,dy){
+  if(!mazeActive)return;
+  if(canMove(player.x,player.y,dx,dy)){
+    player.x+=dx;player.y+=dy;drawMaze();
+    if(player.x===COLS-1&&player.y===ROWS-1){
+      mazeActive=false;
+      document.getElementById('mazeMsg').textContent='You did it! Unlocking last page 🌸';
+      setTimeout(()=>goTo(6),1400);
+    }
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  const map={'ArrowRight':[1,0],'ArrowLeft':[-1,0],'ArrowDown':[0,1],'ArrowUp':[0,-1]};
+  if(map[e.key]){mp(...map[e.key]);e.preventDefault();}
+});
+
+let tSX=0,tSY=0;
+cv.addEventListener('touchstart',e=>{tSX=e.touches[0].clientX;tSY=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tSX,dy=e.changedTouches[0].clientY-tSY;
+  if(Math.abs(dx)>Math.abs(dy))mp(dx>0?1:-1,0);else mp(0,dy>0?1:-1);
+},{passive:true});
+
+// ===== REJECT BUTTON FULL SCREEN =====
+const rfBtn=document.getElementById('rejectFloating');
+let runCount=0;
+
+function activateReject(){
+  document.getElementById('finalBtns').style.display='none';
+  rfBtn.style.display='block';
+  teleportReject();
+}
+
+function teleportReject(){
+  const bw=rfBtn.offsetWidth||150;
+  const bh=rfBtn.offsetHeight||50;
+  const pad=16;
+  const maxX=window.innerWidth-bw-pad;
+  const maxY=window.innerHeight-bh-pad;
+  rfBtn.style.left=Math.max(pad,Math.random()*maxX)+'px';
+  rfBtn.style.top=Math.max(pad,Math.random()*maxY)+'px';
+}
+
+const rMsgs=['Nahi nahi nahi','Pakad le toh maano','Nahi milega click','Bhaag rahi hoon','Itni jaldi Soch','Nope nope nope','Nice try haha','Run run run','Almost invisible','Bye bye'];
+
+function runAway(){
+  runCount++;
+  teleportReject();
+  rfBtn.textContent=rMsgs[Math.min(runCount-1,rMsgs.length-1)];
+  const newSize=Math.max(0.45,1-runCount*0.07);
+  const newOp=Math.max(0,1-runCount*0.1);
+  rfBtn.style.fontSize=newSize+'rem';
+  rfBtn.style.opacity=newOp;
+  if(runCount>=10){
+    rfBtn.style.display='none';
+    // Show accept button with pop animation
+    const ab=document.getElementById('acceptBtn');
+    document.getElementById('finalBtns').style.display='flex';
+    document.getElementById('finalBtns').innerHTML='';
+    document.getElementById('finalBtns').appendChild(ab);
+    ab.style.animation='none';
+    setTimeout(()=>{ab.style.animation='pop 0.5s ease';},10);
+  }
+}
+
+function acceptSorry(e){
+  document.getElementById('finalBtns').style.display='none';
+  document.getElementById('acceptedMsg').style.display='flex';
+  const cx=e.clientX||window.innerWidth/2;
+  const cy=e.clientY||window.innerHeight/2;
+  const cols=['#e8707a','#f7c5c5','#d4956a','#27ae60','#ffd1d1'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');c.className='confetti-piece';
+    const ang=Math.random()*360,dist=120+Math.random()*220;
+    c.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%5]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>0.5?'50%':'2px'};--tx:${Math.cos(ang*Math.PI/180)*dist}px;--ty:${Math.sin(ang*Math.PI/180)*dist}px;--tr:${Math.random()*720}deg;`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),1400);
+  }
+}
+</script>
+</body>
+</html>
